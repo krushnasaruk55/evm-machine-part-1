@@ -1,0 +1,47 @@
+:root { --bg: #0f1724; --panel: #0b1220; --accent: #00b4d8; --muted: #b6c2cf; }
+*{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+html,body{height:100%;}
+body{background:linear-gradient(180deg,#081226 0%, #071826 100%);color:#e6eef6;display:flex;align-items:center;justify-content:center;padding:36px}
+.container{width:980px;max-width:96%;background:rgba(255,255,255,0.03);border-radius:10px;padding:26px;box-shadow:0 6px 25px rgba(0,0,0,0.6)}
+header h1{margin:0 0 2px 0;font-size:28px}
+.tag{color:var(--muted);margin:0 0 14px}
+.row{margin-bottom:12px}
+input[type=text],textarea{padding:10px;border-radius:6px;border:none;background:rgba(255,255,255,0.03);color:inherit;width:100%}
+.options-list{display:flex;gap:12px;margin:12px 0 18px}
+.option{display:flex;align-items:center;padding:12px;border-radius:8px;border:1px dashed rgba(255,255,255,0.03);gap:8px;cursor:pointer;min-width:160px}
+.option input{width:18px;height:18px}
+.option .label{font-weight:700;color: #e6f7ff}
+.option input:checked + .label {}
+
+/* make the whole option card highlight when radio selected */
+.option input[type="radio"]{position:relative;z-index:2}
+.option input[type="radio"]:checked{outline:2px solid rgba(0,180,216,0.15)}
+.option{transition:transform .12s ease, box-shadow .12s ease}
+.option:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+.controls{display:flex;gap:10px}
+button{padding:10px 16px;border-radius:8px;border:none;cursor:pointer}
+.primary{background:var(--accent);color:#012;box-shadow:0 8px 16px rgba(0,180,216,0.12)}
+button:not(.primary){background:rgba(255,255,255,0.03);color:var(--muted)}
+.message{height:22px;margin-top:8px}
+.message.ok{color:#8bf58a}
+.message.err{color:#ff8080}
+.table-wrap{margin-top:14px;border-radius:8px;background:rgba(0,0,0,0.12);padding:12px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03);font-size:13px}
+#totals{margin-top:8px;color:var(--muted)}
+footer{margin-top:16px;color:var(--muted);font-size:12px;text-align:center}
+
+/* Admin area */
+details.admin{margin-top:14px;border-radius:8px;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+details.admin summary{cursor:pointer;font-size:14px;padding-bottom:8px}
+.candidate-form{margin-top:8px}
+.candidate-list{margin-top:12px;color:var(--muted);font-size:13px}
+.candidate-list .cand{padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.02);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.candidate-list .id{opacity:0.6;font-size:12px;margin-left:8px}
+
+/* responsive */
+@media (max-width:640px){
+	.options-list{flex-direction:column}
+	.controls{flex-direction:column}
+	.container{padding:18px}
+}

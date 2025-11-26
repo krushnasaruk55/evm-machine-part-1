@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EVM Voting Machine</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>EVM Voting Machine</h1>
+        <p class="tag">Cast your vote — results are saved to database and can be exported as Excel</p>
+      </header>
+
+      <section id="voting">
+        <h2>Vote</h2>
+        <form id="vote-form">
+          <div class="row">
+            <label for="voter_name">Your name (optional)</label>
+            <input id="voter_name" name="voter_name" placeholder="Enter name or leave anonymous" />
+          </div>
+          <div id="options-list" class="options-list"></div>
+
+          <div class="controls">
+            <button id="vote-btn" class="primary" type="submit">Vote</button>
+            <button id="export-btn" type="button">Export Excel</button>
+          </div>
+          <div id="message" class="message"></div>
+        </form>
+      
+        <details class="admin" id="admin-manage">
+          <summary>Admin — Manage candidates</summary>
+          <form id="candidate-form" class="candidate-form">
+            <div class="row">
+              <label for="candidate_label">Candidate name</label>
+              <input id="candidate_label" name="candidate_label" placeholder="e.g. Jane Doe or Candidate X" />
+            </div>
+            <div class="controls">
+              <button id="add-candidate-btn" type="submit">Add candidate</button>
+            </div>
+            <div id="candidate-message" class="message"></div>
+          </form>
+          <div class="candidate-list">
+            <h4>Existing candidates</h4>
+            <div id="candidates-list"></div>
+          </div>
+        </details>
+      </section>
+
+      <section id="results">
+        <h2>All Votes</h2>
+        <div class="table-wrap">
+          <table id="votes-table">
+            <thead>
+              <tr><th>#</th><th>Name</th><th>Option</th><th>Time</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="totals"></div>
+      </section>
+
+      <footer>
+        <small>Local demo • All votes stored in a local SQLite database file <code>votes.db</code>.</small>
+      </footer>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
